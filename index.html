@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>となりの人、実は。</title>
+<meta name="description" content="会話しながら、ひみつのおてがみの持ち主をあてる、2〜6人のチーム交流ゲーム。">
+<meta property="og:title" content="となりの人、実は。"><meta property="og:description" content="会話しながら、ひみつのおてがみの持ち主をあてる、2〜6人のチーム交流ゲーム。">
+<!--A cosy Japanese team icebreaker party game for up to six people on a video call. Players post short anonymous letters about themselves, vote on who wrote each one, see the answer, then talk with question cards and a two-minute timer. Storybook village look with animal characters, a wooden sign, and a shelf of bottle letters that keeps past games. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#5f3d26;--soft:#80634a;--card:#fffaea;--sand:#f4e9d3;--line:#dcc7a0;--green:#5c9440;--deep:#3f702b;--leaf:#e3efcd;--coral:#c9604f;--honey:#ffe9a8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#f3dfb4;color:var(--ink);font:500 16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2f7fb5;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+header{position:relative;max-width:1080px;margin:auto;padding:26px 16px 44px;text-align:center}
+.sign{position:relative;display:inline-block;padding:12px 38px 20px;border-radius:34px;border:6px solid #cf9253;background:repeating-linear-gradient(176deg,#fbdfb4 0 15px,#f6d3a1 15px 17px);box-shadow:0 5px 0 #a96c35,0 12px 18px #5f3d2640}
+.sign h1{font-size:clamp(25px,6.6vw,38px);font-weight:900;line-height:1.25}
+.ribbon{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;background:var(--coral);color:#fff;font-weight:700;font-size:15px;padding:3px 30px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.share{position:absolute;right:14px;top:12px}
+main{max-width:600px;margin:auto;padding:8px 14px 120px;display:grid;gap:16px;align-items:start}
+main.two{max-width:1080px}
+@media(min-width:860px){main.two{grid-template-columns:minmax(0,1fr) 300px}}
+.card{background:var(--card);border-radius:30px;padding:8px;box-shadow:0 5px 0 #e2cb9b,0 14px 30px #5f3d2630}
+.card>div{border:1.5px dashed var(--line);border-radius:23px;padding:24px clamp(14px,4vw,32px) 28px;display:grid;gap:20px}
+.sec:empty{display:none}
+.sec{display:grid;gap:12px}
+h2{font-size:clamp(25px,6vw,34px);font-weight:900;line-height:1.35;text-align:center;text-wrap:balance}
+h3{font-size:18px;font-weight:900}
+.lead{text-align:center;text-wrap:balance;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:10px 22px;border-radius:30px;border:2px solid #f5f8dc;background:linear-gradient(#71a952,#4f8636);color:#fff;font-weight:900;font-size:18px;box-shadow:0 5px 0 var(--deep),0 9px 14px #3f702b40;transition:transform .1s}
+.go:active:not(:disabled){transform:translateY(4px)}
+.sub{min-height:46px;padding:8px 20px;border-radius:24px;background:#fff;border:2px solid var(--line);font-weight:700}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--soft);font-size:15px;justify-self:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mid{justify-content:center}
+label{font-weight:700;display:grid;gap:4px}
+input,textarea{width:100%;background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 14px;font-size:16px}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+::placeholder{color:#947c66}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.box{background:var(--sand);border-radius:18px;padding:16px;display:grid;gap:10px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.chip{min-height:54px;border-radius:17px;border:2px solid var(--line);background:#fff;font-weight:700;padding:6px 10px;line-height:1.35}
+.chip small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.chip.on{background:var(--leaf);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.rooms{display:grid;gap:10px}
+.room{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 16px;width:100%;min-height:64px}
+.room b{display:block;overflow-wrap:anywhere}.room span{flex:1}
+.letter{background:linear-gradient(#fffdf6,#fbecc9);border:2px solid #e3c68f;border-radius:8px 8px 22px 22px;padding:30px 20px 26px;text-align:center;position:relative;box-shadow:0 5px 0 #e2c48b}
+.letter p{font-size:clamp(20px,4.6vw,27px);font-weight:700;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+.tag{justify-self:center;background:var(--leaf);border-radius:20px;padding:4px 16px;font-weight:700;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick{background:#fff;border:2px solid var(--line);border-radius:22px;padding:10px 6px 12px;font-weight:700;box-shadow:0 4px 0 #e6d3ac;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.pick svg{width:min(84px,100%);height:auto;display:block;margin:0 auto 4px}
+.pick small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.pick.on{background:var(--leaf);border-color:var(--green);box-shadow:0 4px 0 var(--green)}
+.pick.own{background:var(--honey);border-color:#d39a24;box-shadow:0 4px 0 #d39a24}
+button.pick:hover svg{animation:sway .6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.star{width:170px;margin:auto;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.star svg{width:100%;display:block}
+@keyframes pop{from{transform:scale(.3)}}
+.mem{display:flex;gap:10px;align-items:center;line-height:1.35}
+.mem svg{width:46px;height:46px;flex:none}
+.mem span{flex:1;overflow-wrap:anywhere}.mem small{display:block;font-size:13px;color:var(--soft)}
+.mem em{font-style:normal;font-size:13px;font-weight:700;color:var(--deep);text-align:right}
+.bar{height:12px;border-radius:9px;background:#e8d9b8;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s}
+.q{background:var(--leaf);border:2px dashed #8fb573;border-radius:22px;padding:30px 18px;text-align:center;font-weight:900;font-size:clamp(20px,5vw,27px);line-height:1.5}
+.time{font-weight:900;font-size:30px;font-variant-numeric:tabular-nums}
+.re{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.re button{min-height:50px;background:#fff;border:2px solid #e6a599;border-radius:25px;font-weight:700}
+.re button:active{background:#fbe0d8}
+.tree svg{width:190px;max-width:100%;display:block;margin:auto}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+.bot{padding:8px 3px 6px;border-bottom:8px solid #ddb684;text-align:center;font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.bot svg{width:74px;display:block;margin:auto}
+.bot.on{background:var(--leaf);border-radius:16px 16px 0 0}
+.story{border-bottom:1.5px dashed var(--line);padding-bottom:14px;display:grid;gap:6px}
+.story p{font-weight:700;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff6e4;box-shadow:0 -3px 14px #5f3d2626;padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:7px 12px}
+nav button{border-radius:24px;min-height:62px;font-weight:900;font-size:14px;line-height:1.2}
+nav button.on{background:#dfecc4}
+nav svg{width:34px;height:30px;display:block;margin:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#5f3d26;color:#fff;border-radius:24px;padding:10px 22px;font-weight:700;z-index:9;width:max-content;max-width:90vw}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.conf i{position:absolute;top:-20px;width:11px;height:15px;border-radius:3px;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+.env{width:210px;margin:auto;display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="lit" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2d12" stop-opacity=".17"/></radialGradient></defs></svg>
+<svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<header><div class="sign"><h1>となりの人、実は。</h1><span class="ribbon">ひみつのおてがみ</span></div></header>
+<main id="app"><div class="card"><div><p class="lead">広場をひらいています…</p></div></div></main>
+<nav aria-label="メニュー"><div>
+<button data-a="tab" data-v="plaza" id="t-plaza"><svg viewBox="0 0 34 30"><path d="M4 12 17 4l13 8zM7 12v13M27 12v13M13 12v13M21 12v13M4 26h26M17 4V1"/></svg>広場</button>
+<button data-a="tab" data-v="memories" id="t-memories"><svg viewBox="0 0 34 30"><path d="M14 2h6v6c5 2 8 6 8 11 0 6-4 9-11 9S6 25 6 19c0-5 3-9 8-11zM12 20l8-5 3 4-8 5z"/></svg>おもいで</button>
+<button data-a="tab" data-v="me" id="t-me"><svg viewBox="0 0 34 30"><path d="M4 14 17 3l13 11M8 12v15h18V12M14 27v-8h6v8"/></svg>マイページ</button>
+</div></nav>
+<div id="toast" role="status" hidden></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const URL_=location.origin+location.pathname;
+const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>(b%36).toString(36)).join('');
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),MAX=6;
+
+/* ---------- 絵 ---------- */
+const AN=['うさぎ','くま','ことり','きつね','いぬ','ねこ'],AC=['#f3a9b4','#b9825a','#6bb7bd','#eba057','#ecd2a4','#a3aebb'];
+function face(n){
+  n=AN[n]?+n:0;const c=AC[n],d=(x)=>`<g fill="${c}">${x}</g>`;
+  const ears=[
+    d('<ellipse cx="36" cy="24" rx="9.500" ry="22" transform="rotate(-8 36 24)"/><ellipse cx="64" cy="24" rx="9.500" ry="22" transform="rotate(8 64 24)"/>')+'<g fill="#fde0e2"><ellipse cx="36" cy="26" rx="4.500" ry="15" transform="rotate(-8 36 26)"/><ellipse cx="64" cy="26" rx="4.500" ry="15" transform="rotate(8 64 26)"/></g>',
+    d('<circle cx="24" cy="33" r="13"/><circle cx="76" cy="33" r="13"/>')+'<circle cx="24" cy="33" r="7" fill="#e8bd92"/><circle cx="76" cy="33" r="7" fill="#e8bd92"/>',
+    '<path d="M50 30C43 18 49 8 60 8c1 10-3 17-10 22z" fill="#3e8f96"/>',
+    d('<path d="M18 48 20 13q2-4 6-1l22 18zM82 48 80 13q-2-4-6-1L52 30z"/>')+'<path d="M24 36l1-15 11 10zM76 36l-1-15-11 10z" fill="#8a4b25"/>',
+    '',
+    d('<path d="M18 50 19 16q2-4 6-1l23 15zM82 50 81 16q-2-4-6-1L52 30z"/>')+'<path d="M24 36l1-12 11 8zM76 36l-1-12-11 8z" fill="#f2bfc2"/>'][n];
+  const over=['','','','<path d="M16 60q16-4 34 12 18-16 34-12-2 29-34 29T16 60z" fill="#fff5e4"/>','<path d="M24 32C8 32 7 60 13 72c9 5 15-8 17-22zM76 32c16 0 17 28 11 40-9 5-15-8-17-22z" fill="#a8683f"/>','<path d="M47 30h6v12h-6zM37 32h4l1 8h-4zM59 32h4l-1 8h-4z" fill="#7d8998"/>'][n];
+  const muz=n==2?'<ellipse cx="50" cy="69" rx="24" ry="18" fill="#f3fbf8"/><path d="M42 63h16l-8 10z" fill="#f0a63c"/>':`${n==3?'':'<ellipse cx="50" cy="69" rx="15" ry="11.500" fill="#fff5e4"/>'}<ellipse cx="50" cy="64" rx="4.500" ry="3.300" fill="#5a3420"/><path d="M50 67v3m-6 0q3 5 6 0 3 5 6 0" fill="none" stroke="#5a3420" stroke-width="2" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${ears}<ellipse cx="50" cy="60" rx="35" ry="31" fill="${c}"/>${over}${muz}<ellipse cx="50" cy="60" rx="35" ry="31" fill="url(#lit)"/><g fill="#43281a"><circle cx="35" cy="57" r="4"/><circle cx="65" cy="57" r="4"/></g><g fill="#fff"><circle cx="36.500" cy="55.500" r="1.400"/><circle cx="66.500" cy="55.500" r="1.400"/></g><g fill="#ee8378" opacity=".5"><ellipse cx="27" cy="67" rx="5" ry="3.500"/><ellipse cx="73" cy="67" rx="5" ry="3.500"/></g></svg>`}
+const BC=[['#a9cf8d','#5c9440'],['#a5d3ea','#4781b8'],['#f5bcb8','#cf6a62'],['#f6dc94','#c99425'],['#cfbde8','#8266b5'],['#a5dbce','#3d917f']];
+function bottle(i,empty){
+  const [a,b]=BC[i%6],o='M38 20v12C22 38 12 50 12 66c0 20 15 30 38 30s38-10 38-30c0-16-10-28-26-34V20z';
+  if(empty)return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${o}" fill="none" stroke="#a98a5d" stroke-width="2.500" stroke-dasharray="6 5"/><path d="M50 76V62m0 4c-9 0-12-5-12-10 8 0 12 4 12 10zm0-3c0-6 4-9 11-9 0 6-4 9-11 9z" fill="#7d9b5e" stroke="#7d9b5e"/></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M40 5h20l2 17H38z" fill="#c58f58"/><path d="M40 5h7l-1 17h-8z" fill="#e0b27c"/><path d="${o}" fill="${a}" fill-opacity=".75" stroke="${b}" stroke-width="2.500"/><g transform="rotate(-24 56 70)"><rect x="34" y="60" width="44" height="20" rx="5" fill="#fff2d3" stroke="#d6b480"/><path d="M56 60v20" stroke="${b}" stroke-width="4"/></g><g fill="#fff"><circle cx="28" cy="64" r="4"/><circle cx="35" cy="64" r="4"/><circle cx="31.500" cy="58" r="4"/><circle cx="31.500" cy="69" r="4"/></g><circle cx="31.500" cy="64" r="3" fill="#f2b53a"/><path d="M22 58c2-9 7-14 13-17" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/><path d="M36 30h28M50 30c-12-11-22-3-14 2zm0 0c12-11 22-3 14 2zm0 0-8 13m8-13 8 13" stroke="${b}" stroke-width="3.500" fill="${a}" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+const ENV='<svg class="env" viewBox="0 0 210 150" aria-hidden="true"><rect x="5" y="9" width="200" height="138" rx="12" fill="#d9b57a"/><rect x="5" y="4" width="200" height="138" rx="12" fill="#fbe6c8" stroke="#d3ab6c" stroke-width="2.500"/><path d="M8 138 82 74M202 138l-74-64" stroke="#dfbe8b" stroke-width="3"/><path d="M8 9q97 130 194 0" fill="#fff1da" stroke="#d3ab6c" stroke-width="2.500"/><circle cx="105" cy="76" r="23" fill="#b54c3d"/><circle cx="105" cy="74" r="22" fill="#d56d5c"/><path d="M105 85V70m0 5c-10 0-13-5-13-11 9 0 13 4 13 11zm0-3c0-7 5-10 12-10 0 7-4 10-12 10z" fill="#fbdccf" stroke="#fbdccf"/></svg>';
+function tree(n){
+  const s=Math.min(1,.35+n/40),f=Math.min(n,26);let o='';
+  for(let i=0;i<f;i++){const a=i*2.4,r=9.500*Math.sqrt(i+.5);o+=`<circle cx="${100+Math.cos(a)*r*1.15}" cy="${72+Math.sin(a)*r*.9}" r="5" fill="${['#f7a8a0','#ffe08a','#fff'][i%3]}"/>`}
+  return `<svg viewBox="0 0 200 190" role="img" aria-label="みんなの木"><ellipse cx="100" cy="176" rx="84" ry="12" fill="#c5dca0"/><g transform="translate(100 176) scale(${s}) translate(-100 -176)"><path d="M90 178c4-24 3-40-2-60h24c-5 20-6 36-2 60z" fill="#a9713f"/><path d="M100 178c0-24 4-40 12-60h-12z" fill="#8c592e"/><g fill="#6fa64e"><circle cx="58" cy="88" r="34"/><circle cx="142" cy="88" r="34"/><circle cx="100" cy="56" r="46"/><circle cx="100" cy="96" r="38"/></g><g fill="#8fc26a"><circle cx="50" cy="78" r="20"/><circle cx="86" cy="42" r="28"/><circle cx="134" cy="76" r="19"/></g>${o}</g></svg>`}
+{
+  const T=(x,y,s,a='#7db45a',b='#9bcb74')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0q4-30 0-60H8q-4 30 0 60z" fill="#a0693a"/><g fill="${a}"><circle cx="-28" cy="-70" r="30"/><circle cx="28" cy="-70" r="30"/><circle cy="-100" r="38"/></g><g fill="${b}"><circle cx="-34" cy="-80" r="17"/><circle cx="-10" cy="-112" r="22"/><circle cx="24" cy="-80" r="15"/></g></g>`;
+  const H=(x,y,s,r,r2)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50-70h100V0H-50z" fill="#ffedcb"/><path d="M16-70h34V0H16z" fill="#efd3a2"/><rect x="26" y="-138" width="16" height="40" fill="#d8a878"/><path d="M-66-64 0-132 66-64q2 8-8 8H-58q-10 0-8-8z" fill="${r}"/><path d="M0-132 66-64q2 8-8 8H20z" fill="${r2}"/><path d="M-14 0v-28a14 14 0 0 1 28 0V0z" fill="#9c6233"/><circle cx="-30" cy="-36" r="9" fill="#9bd3ea" stroke="#fff" stroke-width="4"/><circle cx="33" cy="-36" r="9" fill="#9bd3ea" stroke="#fff" stroke-width="4"/></g>`;
+  const C=(x,y,s)=>`<g fill="#fff" opacity=".93" transform="translate(${x} ${y}) scale(${s})"><circle r="26"/><circle cx="32" cy="-8" r="32"/><circle cx="68" r="24"/><rect x="-24" y="2" width="114" height="24" rx="12"/></g>`;
+  let fl='',fg='';['#e98a7b','#ffd877','#8cc7e2','#a9cf8d','#f5bcb8'].concat(['#e98a7b','#ffd877','#8cc7e2','#a9cf8d']).forEach((c,i)=>{const x=20+i*38,y=Math.sin((i+.5)/9*Math.PI)*34;fg+=`<path d="M${x-13} ${y}h26l-13 28z" fill="${c}"/>`});
+  for(let i=0;i<70;i++){const x=(i*211)%1440,y=330+(i*97)%540;if(x>610&&x<850)continue;fl+=`<circle cx="${x}" cy="${y}" r="5" fill="${['#fff','#ffd877','#f5a59b'][i%3]}"/>`}
+  const L=(x,m)=>{let o='';for(let i=0;i<15;i++){const a=i*24,r=24+(i%4)*27;o+=`<path transform="translate(${x+m*((i*37)%150)} ${(i*23)%72-12}) rotate(${a})" d="M0 0Q22-22 48 0 22 22 0 0z" fill="${i%2?'#5d9c3d':'#82bd55'}"/>`}return o};
+  $('#scene').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57b4ea"/><stop offset="1" stop-color="#cdeefa"/></linearGradient><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#a5cf78"/><stop offset="1" stop-color="#7fb557"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1440v340H0z"/>${C(250,74,1)+C(640,40,.6)+C(830,62,.75)+C(1120,90,1)}<path d="M0 200q200-70 420 0t480-20 540 20v160H0z" fill="#b5dcae"/><path d="M0 236q340-64 720-10t720-12v190H0z" fill="#93c772"/>${T(420,262,.8)+H(300,262,.95,'#e58a68','#cc6f50')+T(190,270,1)+H(545,246,.62,'#e58a68','#cc6f50')+T(605,250,.42)+T(842,246,.46)+H(900,248,.62,'#7db5cf','#5c97b5')+T(1010,262,.8)+H(1140,264,.95,'#e9b455','#cf9638')+T(1270,272,1.1)}<path d="M0 292q360-46 720-18t720 4v622H0z" fill="url(#gr)"/><path d="M696 266h48q30 180 190 634H506q160-454 190-634z" fill="#f6dfae"/>${fl}<path d="M940 74q170 66 350 0M150 74q170 66 350 0" fill="none" stroke="#a9713f" stroke-width="3"/><g transform="translate(946 78)">${fg}</g><g transform="translate(152 78)">${fg}</g>${L(0,1)+L(1440,-1)}`;
+}
+
+/* ---------- 体験デモ用のメモリ保存 ---------- */
+/*MEM*/
+class Mem{
+  constructor(){this.m=new Map;this.l=new Set;this.lease={}}
+  snap(p){const v=this.m.get(p);return{id:p.split('/').pop(),exists:!!v,data:()=>v,metadata:{fromCache:false}}}
+  list(c){const docs=[...this.m.keys()].filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).sort().map(k=>this.snap(k));return{docs,size:docs.length,metadata:{fromCache:false}}}
+  poke(p){for(const l of[...this.l])if(p===l.p||p.slice(0,p.lastIndexOf('/'))===l.p)setTimeout(()=>this.l.has(l)&&l.f())}
+  on(p,g,n){const l={p,f:()=>n(g())};this.l.add(l);setTimeout(()=>this.l.has(l)&&l.f());return()=>this.l.delete(l)}
+  doc(p){const cp=x=>JSON.parse(JSON.stringify(x));return{path:p,id:p.split('/').pop(),get:async()=>this.snap(p),set:async d=>{this.m.set(p,cp(d));this.poke(p)},update:async d=>{if(!this.m.has(p))throw{code:'invalid_argument'};this.m.set(p,{...this.m.get(p),...cp(d)});this.poke(p)},delete:async()=>{this.m.delete(p);this.poke(p)},onSnapshot:n=>this.on(p,()=>this.snap(p),n),
+    acquire:async({holder,ttlMs})=>{const c=this.lease[p];if(c&&c.h!==holder&&c.t>Date.now())return{acquired:false};this.lease[p]={h:holder,t:Date.now()+ttlMs};return{acquired:true}}}}
+  collection(c){return{get:async()=>this.list(c),onSnapshot:n=>this.on(c,()=>this.list(c),n)}}
+}
+/*END*/
+
+/* ---------- 通信：進行役のブラウザが広場の土台になり、参加者と直接つながる ---------- */
+const PRE='tonari-hito-v1-',LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+function kept(m,key){const o=LS.get(key);if(o)for(const[k,v]of Object.entries(o))m.m.set(k,v);const p=m.poke.bind(m);let t;m.poke=x=>{p(x);clearTimeout(t);t=setTimeout(()=>m.off||LS.set(key,Object.fromEntries(m.m)),250)};return m}
+let net={id:null,state:'off'};
+function stopNet(){try{net.peer?.destroy()}catch{}net={id:null,state:'off'}}
+function hostNet(id){
+  stopNet();const st=kept(new Mem,'tonari-host-'+id),me_={id,host:true,store:st,state:'wait',tries:0};net=me_;
+  const ok=p=>typeof p==='string'&&(p==='rooms/'+id||p.startsWith('rooms/'+id+'/'));
+  const start=()=>{if(net!==me_)return;const peer=me_.peer=new Peer(PRE+id,{debug:0});
+    peer.on('open',()=>{me_.state='on';me_.tries=0;draw()});
+    peer.on('disconnected',()=>setTimeout(()=>{if(!peer.destroyed)try{peer.reconnect()}catch{}},2000));
+    peer.on('error',e=>{if(net!==me_)return;if(e.type==='unavailable-id'){peer.destroy();me_.state=++me_.tries>6?'busy':'wait';draw();if(me_.tries<=6)setTimeout(start,4000)}else if(/network|server|socket|browser-incompatible/.test(e.type)){me_.state=e.type==='browser-incompatible'?'nogo':'lost';draw()}});
+    peer.on('connection',c=>{const subs=new Map;
+      c.on('data',async m=>{if(!m||!ok(m.p))return;try{
+        if(m.op==='sub'){subs.get(m.s)?.();subs.set(m.s,st.on(m.p,()=>m.k==='d'?st.m.get(m.p)??null:st.list(m.p).docs.map(d=>[d.id,d.data()]),v=>c.open&&c.send({s:m.s,v})))}
+        else if(m.op==='unsub'){subs.get(m.s)?.();subs.delete(m.s)}
+        else{let v=null;if(m.op==='get')v=m.k==='d'?st.m.get(m.p)??null:st.list(m.p).docs.map(d=>[d.id,d.data()]);else if(m.op==='acq')v=await st.doc(m.p).acquire(m.d||{});else if(['set','update','delete'].includes(m.op))await st.doc(m.p)[m.op](m.d);c.send({i:m.i,r:v})}
+      }catch(e){c.send({i:m.i,e:e?.code||'unavailable'})}});
+      c.on('close',()=>{subs.forEach(u=>u());subs.clear()})})};
+  start();return st}
+function joinNet(id){
+  stopNet();const me_={id,host:false,state:'wait'},pend=new Map,sb=new Map,q=[];let seq=0,c=null;net=me_;
+  const send=m=>{if(c?.open)c.send(m);else q.push(m)};let at=0,fails=0;
+  const peer=me_.peer=new Peer({debug:0});
+  const dial=()=>{if(peer.destroyed||net!==me_)return;const my=++at,k=peer.connect(PRE+id,{reliable:true,serialization:'json'});
+    setTimeout(()=>{if(my===at&&!k.open&&net===me_){try{k.close()}catch{}if(++fails>1&&me_.state!=='gone')me_.state='slow';draw();dial()}},12000);
+    k.on('open',()=>{c=k;fails=0;me_.state='on';for(const x of sb.values())k.send(x.m);q.splice(0).forEach(m=>k.send(m));draw()});
+    k.on('data',m=>{if(m?.s&&sb.has(m.s))sb.get(m.s).f(m.v);else if(m?.i&&pend.has(m.i)){const p=pend.get(m.i);pend.delete(m.i);m.e?p.no({code:m.e}):p.ok(m.r)}});
+    k.on('close',()=>{if(c===k){c=null;if(net===me_){me_.state='lost';draw();setTimeout(dial,2500)}}})};
+  peer.on('open',dial);
+  peer.on('disconnected',()=>setTimeout(()=>{if(!peer.destroyed)try{peer.reconnect()}catch{}},2000));
+  peer.on('error',e=>{if(net!==me_)return;if(e.type==='peer-unavailable'){me_.state='gone';draw();const my=++at;setTimeout(()=>my===at&&dial(),4000)}else if(e.type==='browser-incompatible'){me_.state='nogo';draw()}else if(/network|server|socket/.test(e.type)){me_.state='lost';draw()}});
+  const call=(op,p,d,k)=>new Promise((ok,no)=>{const i=++seq;pend.set(i,{ok,no});send({i,op,p,d,k});setTimeout(()=>{if(pend.delete(i))no({code:'unavailable'})},15000)});
+  const ds=(p,v)=>({id:p.split('/').pop(),exists:v!=null,data:()=>v??undefined,metadata:{fromCache:false}});
+  const cs=a=>{const docs=(a||[]).map(([id,v])=>({id,exists:true,data:()=>v,metadata:{fromCache:false}}));return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}}};
+  const sub=(p,k,f)=>{const s='s'+(++seq),m={op:'sub',p,k,s};sb.set(s,{m,f});send(m);return()=>{sb.delete(s);send({op:'unsub',p,s})}};
+  return{doc:p=>({path:p,id:p.split('/').pop(),get:async()=>ds(p,await call('get',p,null,'d')),set:d=>call('set',p,d),update:d=>call('update',p,d),delete:()=>call('delete',p),acquire:o=>call('acq',p,o),onSnapshot:n=>sub(p,'d',v=>n(ds(p,v)))}),
+    collection:p=>({get:async()=>cs(await call('get',p,null,'c')),onSnapshot:n=>sub(p,'c',v=>n(cs(v)))})}}
+const local=kept(new Mem,'tonari-me');let remote=null;
+const ROUTER={doc:p=>(p.startsWith('data/')?local:remote).doc(p),collection:p=>(p.startsWith('data/')?local:remote).collection(p)};
+function connect(id){if(net.id===id&&remote)return;if(!window.Peer){stopNet();net={id,state:'nolib'};const z={onSnapshot:()=>()=>{},get:async()=>({exists:false,docs:[]})};remote={doc:()=>z,collection:()=>z};return}remote=LS.get('tonari-host-'+id)||net.makeHost===id?hostNet(id):joinNet(id)}
+const recent=()=>(LS.get('tonari-recent')||[]).filter(x=>x&&/^[a-z0-9]+$/.test(x.id));
+function remember(id,name){const l=recent().filter(x=>x.id!==id);l.unshift({id,name,at:Date.now()});LS.set('tonari-recent',l.slice(0,5))}
+
+/* ---------- ことば ---------- */
+const TP=[['日常・趣味','実は、休みの日は朝5時から釣りに行っています。'],['過去','実は、学生時代にテレビに出たことがあります。'],['仕事','実は、会議の前にいつも同じ曲を聴いています。'],['部署のひみつ','実は、うちの部署には毎週金曜だけのおやつ当番があります。']];
+const QS=['それを始めたきっかけは？','今もその経験が役立つことは？','一緒に働く人に伝えておきたいことは？','ほかの部署と一緒にやってみたいことは？','いちばん思い出に残っている場面は？','はじめての人におすすめするなら？'];
+const RE=['へぇ！','わかる！','すごい！','もっと聞きたい','ほっこり'];
+
+/* ---------- 状態 ---------- */
+let db=null,uid=null,real=null,link='on',canWrite=true;
+let tab='plaza',R=null,D=null,P={},Pok=false,rooms=null,subs=[],base=[],demo=false;
+let F={},topic=0,edit=false,drawT=-1,sel=null,late=false,busy=false,told=new Set;
+const room=()=>D?.room,mine=()=>P['r-'+R]?.letters||[],prof=()=>P.profile||{};
+const mem=()=>Object.entries(D?.members||{}).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0));
+const me=()=>D?.members?.[uid],host=()=>room()?.host===uid,cur=()=>room()?.rounds?.length||0,now_=()=>room().rounds[cur()-1];
+const owner=id=>D.reveals[id]?.uid,M=id=>D.members[id]||{name:'旅に出た住人',animal:0};
+const used=id=>room().rounds.some(r=>r.id===id),open_=()=>Object.entries(D.letters).filter(([id])=>!used(id));
+const votes=n=>Object.values(D.votes).filter(v=>v.r===n&&D.members[v.uid]);
+const real_=n=>{const o=owner(room().rounds[n-1].id);return votes(n).filter(v=>v.uid!==o)};
+const hits=n=>{const o=owner(room().rounds[n-1].id);return o?real_(n).filter(v=>v.pick===o):[]};
+const points=id=>room().rounds.reduce((s,_,i)=>s+(i+1===cur()&&room().status==='guess'?0:hits(i+1).some(v=>v.uid===id)?2:0),0);
+const grow=()=>Object.values(D.likes).reduce((s,l)=>s+(l.k||[]).reduce((a,b)=>a+(+b||0),0),0);
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600)}
+const oops=e=>toast(e?.code==='quota_exceeded'?'保存場所がいっぱいです。終わった広場を片づけてください。':e?.code==='invalid_argument'?'書きこめませんでした。共有設定が「閲覧のみ」かもしれません。':'うまくつながりませんでした。もう一度ためしてください。');
+
+/* ---------- つなぐ ---------- */
+const toMap=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
+function listen(){
+  base.forEach(u=>u());base=[];P={};Pok=false;rooms=null;
+  const dead=e=>{link='lost';draw()};
+  base.push(db.collection('data/users/'+uid).onSnapshot(s=>{P=toMap(s);if(!s.metadata.fromCache)Pok=true;for(const k of['name','dept'])F[k]??=P.profile?.[k];react();draw()},dead),
+    {});
+}
+function leave(){subs.forEach(u=>u());subs=[];R=D=null;edit=false;drawT=-1;late=false}
+function enter(id){
+  leave();if(!demo)connect(id);R=id;tab='plaza';D={members:{},letters:{},votes:{},reveals:{},likes:{},ok:{}};
+  const at='rooms/'+id,d=D;
+  subs.push(db.doc(at).onSnapshot(s=>{if(d!==D)return;if(!s.exists){if(!s.metadata.fromCache){leave();hash('');toast('この広場は片づけられました。');draw()}return}const o=d.room,n=s.data();if(!demo&&n?.name)remember(id,n.name);if(o&&(o.status!==n.status||o.rounds.length!==n.rounds.length)){sel=null;late=false}d.room=n;react();draw()},oops));
+  for(const k of['members','letters','votes','reveals','likes'])subs.push(db.collection(at+'/'+k).onSnapshot(s=>{if(d!==D)return;d[k]=toMap(s);d.ok[k]=1;react();draw()},oops));
+  if(!demo)hash('room-'+id);draw()}
+const hash=h=>{try{if(location.hash.slice(1)!==h)location.hash=h}catch{}};
+const at=p=>db.doc('rooms/'+R+(p?'/'+p:''));
+
+/* 状態が変わったとき、一度だけ自動で行うこと */
+function react(){
+  const r=room();if(!r||!Pok||!me())return;
+  if(r.status!=='guess'&&D.ok.reveals){
+    for(const x of r.rounds)if(!owner(x.id)&&mine().some(l=>l.id===x.id)&&!told.has(x.id)){told.add(x.id);at('reveals/'+x.id).set({uid}).catch(e=>{told.delete(x.id);oops(e)})}
+  }
+  if(r.status==='reveal'&&!owner(now_().id)&&!late){const n=cur();setTimeout(()=>{if(room()?.status==='reveal'&&cur()===n&&!owner(now_().id)){late=true;draw()}},7000)}
+  if(r.status==='end'&&!demo&&!P['b-'+R]&&!told.has('b'+R)&&['members','votes','reveals','likes'].every(k=>D.ok[k])){
+    told.add('b'+R);const id=R;setTimeout(async()=>{if(R!==id||!room())return;try{
+      await db.doc('data/users/'+uid+'/b-'+id).set({name:r.name,at:Date.now(),tree:grow(),pt:points(uid),people:mem().map(m=>({name:m.name,animal:m.animal})),letters:r.rounds.map((x,i)=>({text:x.text,topic:x.topic,name:owner(x.id)?M(owner(x.id)).name:'',animal:M(owner(x.id)).animal,hit:hits(i+1).length,of:real_(i+1).length}))});
+      await at('members/'+uid).update({got:true})}catch(e){told.delete('b'+id);oops(e)}},3000)}
+}
+
+/* ---------- 画面 ---------- */
+let last='',parts=new Map;
+function draw(){
+  if(draw.q)return;draw.q=1;queueMicrotask(()=>{draw.q=0;paint()})}
+function paint(){
+  for(const t of['plaza','memories','me']){const b=$('#t-'+t);b.classList.toggle('on',t===tab);t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+  const v=tab==='memories'?shelf():tab==='me'?page():R?inRoom():home(),key=v.k+'|'+v.main.map(x=>x[0])+'|'+(v.side||[]).map(x=>x[0]),app=$('#app');
+  if(key!==last){
+    const top=last.split('|')[0]!==v.k;last=key;parts.clear();
+    const col=l=>`<div class="card"><div>${l.map(([k,h])=>`<div class="sec" data-k="${k}">${h}</div>`).join('')}</div></div>`;
+    app.className=v.side?'two':'';app.innerHTML=col(v.main)+(v.side?col(v.side):'');
+    [...v.main,...v.side||[]].forEach(([k,h])=>parts.set(k,h));fill(app);
+    if(top){scrollTo(0,0);if(v.fx)party()}
+  }else for(const[k,h]of[...v.main,...v.side||[]])if(parts.get(k)!==h){parts.set(k,h);const e=$(`[data-k="${k}"]`,app),f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=h;fill(e);if(f)document.getElementById(f)?.focus({preventScroll:true})}
+  tick()}
+function fill(e){e.querySelectorAll('[data-f]').forEach(i=>{i.value=F[i.dataset.f]??'';count(i)})}
+function count(i){if(i.id==='letter'){const c=$('#cnt');if(c)c.textContent=i.value.length+' / 180文字'}}
+function party(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#e98a7b','#ffd45f','#8cc7e2','#8fc26a'][i%4]};animation-delay:${(i%11)*.09}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),4500)}
+const go=(a,t,x='')=>`<button class="go" id="go-${a}" data-a="${a}" ${x}>${t}<span aria-hidden="true">→</span></button>`;
+const tagForm=()=>`<div class="pair"><label for="name">なまえ<input id="name" data-f="name" maxlength="16" autocomplete="off" placeholder="はる"></label><label for="dept">部署<input id="dept" data-f="dept" maxlength="24" autocomplete="off" placeholder="デザイン部"></label></div>`;
+
+function home(){
+  const rc=recent();
+  return{k:'home',main:[
+    ['hero',`${ENV}<h2>その「実は」、<br>だれのおてがみ？</h2><p class="lead">ひみつをひとつ、持ち寄って。会話しながら持ち主をあてる、2〜6人のちいさな交流ゲーム。</p>`],
+    ['msg',window.Peer?'':'<p class="box" role="status">通信の部品を読みこめませんでした。ネットにつながっているか確かめて、ページを開きなおしてください。体験デモはこのまま遊べます。</p>'],
+    ['tag',`<h3>まずは、名札をつけよう</h3>${tagForm()}`],
+    ['new',`<h3>新しい広場をひらく</h3><label for="rname">あつまりの名前<input id="rname" data-f="rname" maxlength="20" autocomplete="off" placeholder="チーム会"></label>${go('create','広場をひらく')}<p class="note">ひらいた人が進行役です。進行役のこの画面が広場の土台になるので、おひらきまでページを閉じないでください。</p>`],
+    ['code',`<h3>招待された広場に入る</h3><p class="note">招待リンクを開くと、そのまま入れます。合言葉で入るときはこちら。</p><div class="row"><input id="code" data-f="code" maxlength="20" autocomplete="off" placeholder="合言葉（英数字）" style="flex:1 1 160px"><button class="sub" id="go-code" data-a="code">入る</button></div>${rc.length?`<div class="rooms">${rc.map(x=>`<button class="room" data-a="enter" data-v="${esc(x.id)}"><span><b>${esc(x.name)}</b><small class="note">${day(x.at)}に参加・合言葉 ${esc(x.id)}</small></span>→</button>`).join('')}</div>`:''}`],
+    ['demo','<button class="sub" id="demo" data-a="demo">ひとりで体験デモをあそぶ</button>']]}}
+const day=t=>{const d=new Date(+t||0);return d.getMonth()+1+'.'+String(d.getDate()).padStart(2,'0')};
+
+function inRoom(){
+  const r=room();
+  if(!r||!D.ok.members||!Pok){const t={gone:'進行役の画面が見つかりません。進行役がこのページを開いているか確かめてください。見つかるまで、このまま待ちます。',lost:'つながりが切れました。つなぎなおしています…',busy:'この広場は、ほかのタブですでにひらかれています。そちらのタブを使ってください。',slow:'つながりにくいようです。会社のネットワークやVPNが、ブラウザ同士の直接通信を止めているかもしれません。別のネットワーク（スマホのテザリングなど）でも試してみてください。',nolib:'通信の部品を読みこめませんでした。ページを開きなおしてください。',nogo:'このブラウザは通信に対応していません。Chrome・Edge・Safariの新しい版で開いてください。'}[net.state]||'広場に向かっています…';return{k:'load',main:[['a',`<p class="lead" role="status">${t}</p><button class="link" data-a="out">トップにもどる</button>`]]}}
+  if(!me()){const full=mem().length>=MAX;return{k:'join',main:[
+    ['a',`${ENV}<h2>${esc(r.name)}</h2><p class="lead">${full?'この広場は6人で満員です。別の広場をひらいて遊べます。':r.status==='end'?'この広場はおひらきになりました。':'名札をつけて、広場に入りましょう。'}</p>`],
+    ['b',full||r.status==='end'||!canWrite?'':tagForm()+go('join','なかまに入る')],
+    ['c',`<div class="row mid">${mem().map(m=>`<span class="tag">${esc(m.name)}</span>`).join('')}</div><button class="link" data-a="out">トップにもどる</button>`]]}}
+  const n=cur(),ms=mem(),st=r.status,side=sideCard(r,ms),k='room-'+R+'-'+st+n;
+  if(!demo&&net.state!=='on')side.unshift(['net',`<p class="box" role="status">${net.host?'通信が切れています。つなぎなおしています…':'進行役の画面とのつながりが切れています。つなぎなおしています…'}</p>`]);
+  if(st==='lobby')return{k,side,main:lobby(r)};
+  if(st==='end')return{k,side,fx:1,main:ending(r)};
+  const x=now_(),o=owner(x.id),vs=votes(n),head=`<span class="tag">${n}通目・${esc(TP[x.topic]?.[0])}</span>`,letter=`<div class="letter"><p>${esc(x.text)}</p></div>`;
+  if(st==='guess'){const my=D.votes[n+'_'+uid]?.pick;return{k,side,main:[
+    ['a',`${head}<h2>このおてがみ、だれの？</h2>${letter}`],
+    ['b',`<p class="lead">会話しながら、持ち主だと思う人をえらんでね。</p><div class="who">${ms.map(m=>`<button class="pick ${my===m.id?'on':''}" id="v-${esc(m.id)}" data-a="vote" data-v="${esc(m.id)}" aria-pressed="${my===m.id}">${face(m.animal)}${esc(m.name)}<small>${esc(m.dept)}</small></button>`).join('')}</div><p class="note">自分のおてがみだったら、しらんぷりして誰かをえらんでね。答えあわせまで変更できます。</p>`],
+    ['c',`<div class="row"><b>予想した人 ${vs.length} / ${ms.length}</b></div><div class="bar"><i style="width:${vs.length/ms.length*100}%"></i></div>`],
+    ['d',host()?go('reveal','答えあわせ',vs.length?'':'disabled'):'<p class="lead">進行役の答えあわせを待っています</p>']]}}
+  if(st==='reveal'){
+    if(!o)return{k:k+'w',side,main:[['a',`<h2>ひみつの持ち主は…</h2>${letter}`],['b',!late?'<p class="lead" role="status">おてがみが名乗り出るのを待っています</p>':host()?`<p>持ち主がページを閉じているようです。本人に名乗ってもらい、その人をえらんでください。</p><div class="who">${ms.map(m=>`<button class="pick" data-a="claim" data-v="${esc(m.id)}">${face(m.animal)}${esc(m.name)}</button>`).join('')}</div>`:'<p class="lead">持ち主がページを閉じているようです。「わたしです！」と名乗ってください。</p>']]};
+    const h=hits(n),win=h.some(v=>v.uid===uid);
+    return{k,side,fx:1,main:[
+      ['a',`${head}<div class="star">${face(M(o).animal)}</div><h2>${esc(M(o).name)}さんの<br>「実は」でした！</h2><p class="lead">${M(o).dept?esc(M(o).dept)+'の、':''}意外な一面。${real_(n).length}人中${h.length}人が正解${win?'。あなたも当たり、2ポイント！':''}</p>${letter}`],
+      ['b',`<h3>みんなの予想</h3><div class="who">${ms.map(m=>{const g=real_(n).filter(v=>v.pick===m.id);return`<div class="pick ${m.id===o?'own':''}">${face(m.animal)}${esc(m.name)}<small>${g.length}票${g.length?'<br>'+g.map(v=>esc(M(v.uid).name)).join('、'):''}</small></div>`}).join('')}</div>`],
+      ['c',host()?go('talk','お話をひろげる'):'<p class="lead">「どうしてそう思った？」も聞いてみよう</p>']]}}
+  const me_=D.likes[uid]?.k||[];
+  return{k,side,main:[
+    ['a',`${head}<h2>もう少し、<br>その話を聞かせて。</h2>${letter}`],
+    ['b',`<h3>${esc(M(o).name)}さんへの質問カード</h3><div class="q">${QS[(+r.q||0)%QS.length]}</div><div class="row mid"><button class="sub" id="nq" data-a="nextq">ほかの質問を見る</button></div><p class="note">答えたくない質問はパスでOK。聞いているだけでも大丈夫です。</p>`],
+    ['t',`<div class="box"><div class="row mid"><span class="time" id="time" role="timer">2:00</span><button class="sub" id="tm" data-a="timer">${r.until?'タイマーを止める':'2分はかる'}</button></div></div>`],
+    ['e',`<h3>リアクションで、みんなの木を育てよう</h3><div class="re">${RE.map((t,i)=>`<button id="re${i}" data-a="like" data-v="${i}">${t}${me_[i]?' '+(+me_[i]):''}</button>`).join('')}</div>`],
+    ['d',host()?go('next','つぎのおてがみへ')+'<button class="sub" id="fin" data-a="end">今日はここまで</button><p class="note">おひらきにすると、ひらかなかったおてがみは消えます。</p>':'<p class="lead">つぎへは進行役がすすめます</p>']]}}
+
+function lobby(r){
+  const l=open_(),m=mine().find(x=>x.topic===topic&&!used(x.id)),posted=m&&!edit,c=t=>l.filter(([,x])=>x.topic===t).length;
+  return[
+    ['a',`${r.rounds.length?'':ENV}<h2>${r.rounds.length?'つぎのおてがみを<br>えらぼう。':'おてがみを、<br>こっそり入れよう。'}</h2><p class="lead">いま広場に <b>${l.length}通</b> のおてがみが届いています。</p>`],
+    ['w',`<h3>お題をえらんで書く</h3><div class="chips">${TP.map(([t],i)=>`<button class="chip ${i===topic?'on':''}" id="tp${i}" data-a="topic" data-v="${i}" aria-pressed="${i===topic}">${t}<small>${mine().some(x=>x.topic===i&&!used(x.id))?'投函ずみ':'まだ'}</small></button>`).join('')}</div>${posted?`<div class="box"><b>「${TP[topic][0]}」のおてがみは投函ずみです。</b><span class="note">本文は画面共有でばれないように隠しています。</span><button class="sub" id="ed" data-a="edit">読む・書きなおす</button></div>`:`<label for="letter">わたしの「実は」<textarea id="letter" data-f="w${topic}" maxlength="180" placeholder="${TP[topic][1]}"></textarea></label><div class="row"><span class="note" id="cnt" style="flex:1"></span></div>${go('post',m?'書きなおして投函':'こっそり投函する')}<p class="note">名前は書かないでね。話したくないことは書かなくて大丈夫。画面共有中の人は、うつりこみに注意。</p>`}`],
+    ['h',host()?`<div class="box"><h3>進行役：おてがみをひらく</h3><div class="chips">${[-1,0,1,2,3].map(t=>`<button class="chip ${drawT===t?'on':''}" id="dt${t}" data-a="drawt" data-v="${t}" aria-pressed="${drawT===t}">${t<0?'おまかせ':TP[t][0]}<small>${t<0?l.length:c(t)}通</small></button>`).join('')}</div>${go('open',r.rounds.length?'つぎのおてがみをひらく':'最初のおてがみをひらく',(drawT<0?l.length:c(drawT))&&mem().length>1?'':'disabled')}${mem().length<2?'<span class="note">2人以上あつまると始められます。</span>':''}${r.rounds.length?'<button class="sub" id="fin" data-a="end">今日はここまで</button>':''}</div>`:`<p class="lead">みんなの準備ができたら、進行役（${esc(M(r.host).name)}さん）がひらきます。</p>`]]}
+function ending(r){
+  const b=mem().filter(m=>m.got).length;
+  return[
+    ['a',`<h2>今日もひとつ、<br>近くなった。</h2><p class="lead">${mem().length}人で、${r.rounds.length}つの「実は」を見つけました。</p><div class="tree">${tree(grow())}</div><p class="lead">リアクション${grow()}回ぶん、木が育ちました。</p>`],
+    ['b',`<h3>今日の「実は」</h3>${r.rounds.map((x,i)=>story({text:x.text,topic:x.topic,name:owner(x.id)?M(owner(x.id)).name:'',animal:M(owner(x.id)).animal,hit:hits(i+1).length,of:real_(i+1).length})).join('')}`],
+    ['c',demo?`<p class="box">体験デモはここまで。本番では、この内容がボトルレターになって「おもいで」の棚に残ります。</p>${go('exit','デモをおわる')}`:`<div class="row mid"><span style="width:90px">${bottle(1)}</span><b>${P['b-'+R]?'ボトルレターを「おもいで」にしまいました':'ボトルレターにつめています…'}</b></div>${go('tab','おもいでを見る','data-v="memories"')}<button class="sub" id="bye" data-a="bye">トップにもどる</button>${host()?`<div class="box"><b>進行役：広場を片づける</b><span class="note">ボトルを受け取った人 ${b} / ${mem().length}。片づけると、共有の場所からおてがみと投票が消えます。それぞれの「おもいで」は残ります。</span><button class="sub" id="wipe" data-a="wipe">${sel==='wipe'?'本当に片づける':'片づける'}</button></div>`:''}`]]}
+const story=x=>`<div class="story"><span class="note">${esc(TP[x.topic]?.[0])}</span><p>${esc(x.text)}</p><div class="mem">${face(x.animal)}<span>${x.name?esc(x.name)+'さん':'持ち主はひみつ'}<small>${+x.of||0}人中${+x.hit||0}人が正解</small></span></div></div>`;
+function sideCard(r,ms){
+  const lob=r.status==='lobby',n=r.rounds.length;
+  return[
+    ['s1',`<h3 style="overflow-wrap:anywhere">${esc(r.name)}</h3><span class="note">${demo?'ひとりで体験デモ中':`広場のなかま ${ms.length} / ${MAX}人`}</span>${ms.map(m=>`<div class="mem">${face(m.animal)}<span><b>${esc(m.name)}</b>${m.id===uid?'（あなた）':''}<small>${esc(m.dept)}${m.id===r.host?'・進行役':''}</small></span><em>${lob&&!n?(m.n?m.n+'通':'準備中'):points(m.id)+'pt'}</em></div>`).join('')}`],
+    ['s2',n&&r.status!=='end'?`<div class="tree">${tree(grow())}</div><p class="note" style="text-align:center">みんなの木・リアクション${grow()}回</p>`:''],
+    ['s3',demo?'<button class="link" data-a="exit">デモをおわる</button>':`${ms.length<MAX&&r.status!=='end'?'<button class="sub" id="inv" data-a="invite">招待メッセージをコピー</button>':''}${net.host&&r.status!=='end'?'<p class="note">あなたの画面が広場の土台です。おひらきまで、このページを閉じないでください。</p>':''}<button class="link" data-a="out">トップへ</button>`]]}
+
+let pickB=null,readB=false;
+function shelf(){
+  const bs=Object.entries(P).filter(([k])=>k.startsWith('b-')).sort((a,b)=>b[1].at-a[1].at),b=bs.find(([k])=>k===pickB)||bs[0];
+  return{k:'shelf',main:[
+    ['a',`<h2>おもいでの<br>ボトルレター</h2><p class="lead">遊んだぶんだけ、思い出がふえる。</p><span class="tag">あつめたボトル ${bs.length}本</span>`],
+    ['b',`<div class="shelf">${bs.map(([k,x],i)=>`<button class="bot ${b[0]===k?'on':''}" id="${esc(k)}" data-a="bottle" data-v="${esc(k)}" aria-pressed="${b[0]===k}">${bottle(bs.length-1-i)}${day(x.at)}<br>${esc(x.name)}</button>`).join('')}<div class="bot">${bottle(0,1)}次のおもいで</div></div>`],
+    ['c',b?`<div class="box"><h3>${day(b[1].at)} ${esc(b[1].name)}</h3><div class="row">${b[1].people.map(m=>`<span class="mem">${face(m.animal)}<small>${esc(m.name)}</small></span>`).join('')}</div><span>${b[1].people.length}人で見つけた、${b[1].letters.length}つの「実は」</span>${readB?'':go('read','おてがみを読み返す')}</div>${readB?b[1].letters.map(story).join(''):''}`:`<p class="lead">${demo?'体験デモの内容は棚に残りません。':'ゲームがおひらきになると、最初のボトルがここに並びます。'}</p>`],
+    ['d','<p class="note">この棚は、このブラウザの中にだけ保存されます。</p>']]}}
+function page(){
+  const bs=Object.entries(P).filter(([k])=>k.startsWith('b-')).map(x=>x[1]),pt=bs.reduce((s,b)=>s+(+b.pt||0),0);
+  return{k:'me',main:[
+    ['a',`<div class="star" style="width:120px">${face(me()?.animal??prof().animal??0)}</div><h2>マイページ</h2>`],
+    ['b',`<div class="who">${[[bs.length,'あつめたボトル'],[pt,'ポイント'],[new Set(bs.flatMap(b=>b.people.map(p=>p.name))).size,'出会った住人']].map(([n,t])=>`<div class="pick"><span class="time">${n}</span><small>${t}</small></div>`).join('')}</div>`],
+    ['c',uid&&canWrite&&!demo?`<h3>名札</h3>${tagForm()}${go('save','名札をほぞん')}`:'<p class="lead">みんなで遊ぶと、ここに記録がたまります。</p>'],
+    ['d','<h3>おてがみのひみつの守り方</h3><p class="note">おてがみは、書いた人の名前をつけずに広場へ届きます。だれが書いたかは本人のブラウザにだけ残り、答えあわせのときに本人の画面から名乗り出ます。進行役の画面にも先には出ません。やりとりは参加者のブラウザ同士で直接行い、つなぐときだけ公開の仲介サーバー（PeerJS）を使います。ただし、投函した時刻などから推測できる場合があり、完全な匿名を約束するものではありません。</p>']]}}
+
+/* ---------- そうさ ---------- */
+const val=k=>(F[k]||'').trim();
+async function saveTag(){const name=val('name'),dept=val('dept');if(!name){toast('なまえを入れてください。');(tab==='plaza'?$('#name'):null)?.focus();return false}
+  if(prof().name!==name||prof().dept!==dept)await db.doc('data/users/'+uid+'/profile').set({name,dept,animal:prof().animal??Math.floor(Math.random()*6)});return true}
+async function sit(id){
+  const lock=db.doc('rooms/'+id+'/locks/join');let got=false;
+  for(let i=0;i<20&&!(got=(await lock.acquire({holder:uid+rid(),ttlMs:1000})).acquired);i++)await wait(400+Math.random()*300);
+  if(!got){toast('こみあっています。もう一度おしてください。');return false}
+  const all=toMap(await db.collection('rooms/'+id+'/members').get());
+  if(all[uid])return true;if(Object.keys(all).length>=MAX){toast('この広場は6人で満員です。');return false}
+  const free=AN.map((_,i)=>i).filter(i=>!Object.values(all).some(m=>m.animal===i)),like=prof().animal;
+  await db.doc('rooms/'+id+'/members/'+uid).set({name:val('name'),dept:val('dept'),animal:free.includes(like)?like:free[Math.floor(Math.random()*free.length)],n:0,at:Date.now()});return true}
+const A={
+  tab(v){tab=v;readB=false;if(!demo)hash(v==='plaza'?(R?'room-'+R:''):v)},
+  out(){if(demo)return A.exit();leave();hash('')},bye(){A.out()},
+  async enter(v){if(val('name'))await saveTag();enter(v)},
+  async code(){const c=val('code').toLowerCase().replace(/^.*room-/,'').replace(/[^a-z0-9]/g,'');if(!c){toast('合言葉を入れてください。');return}F.code='';if(val('name'))await saveTag();enter(c)},
+  async create(){if(!await saveTag())return;if(!window.Peer){toast('通信の部品を読みこめていません。ページを開きなおしてください。');return}const id=rid();net.makeHost=id;connect(id);await db.doc('rooms/'+id).set({name:val('rname')||'チーム会',host:uid,status:'lobby',rounds:[],q:0,at:Date.now()});if(await sit(id)){F.rname='';enter(id)}},
+  async join(){if(await saveTag())await sit(R)},
+  topic(v){topic=+v;edit=false},drawt(v){drawT=+v},
+  edit(){F['w'+topic]=mine().find(x=>x.topic===topic&&!used(x.id))?.text;edit=true},
+  async post(){
+    const t=topic,text=val('w'+t);if(!text){toast('ひとことでもいいので、書いてみてください。');$('#letter')?.focus();return}
+    const L=mine().map(x=>({...x}));let m=L.find(x=>x.topic===t&&!used(x.id));if(m)m.text=text;else L.push(m={id:rid()+rid(),topic:t,text});
+    await db.doc('data/users/'+uid+'/r-'+R).set({letters:L});
+    await at('letters/'+m.id).set({topic:t,text});
+    await at('members/'+uid).update({n:L.filter(x=>!used(x.id)).length});
+    F['w'+t]='';edit=false;toast('おてがみを、こっそり投函しました。')},
+  async open(){const l=open_().filter(([,x])=>drawT<0||x.topic===drawT);if(!l.length)return;const[id,x]=l[Math.floor(Math.random()*l.length)];await at().update({status:'guess',rounds:[...room().rounds,{id,text:x.text,topic:x.topic}],q:Math.floor(Math.random()*QS.length),until:0})},
+  async vote(v){const n=cur();await at('votes/'+n+'_'+uid).set({r:n,uid,pick:v})},
+  async reveal(){await at().update({status:'reveal'})},
+  async claim(v){await at('reveals/'+now_().id).set({uid:v})},
+  async talk(){await at().update({status:'talk'})},
+  async nextq(){await at().update({q:(+room().q||0)+1})},
+  async timer(){await at().update({until:room().until?0:Date.now()+120000})},
+  async like(v){const k=RE.map((_,i)=>+(D.likes[uid]?.k?.[i])||0);k[v]++;await at('likes/'+uid).set({k})},
+  async next(){await at().update({status:'lobby',until:0})},
+  async end(){for(const[id]of open_())await at('letters/'+id).delete();await at().update({status:'end',until:0})},
+  async wipe(){if(sel!=='wipe'){sel='wipe';return}const id=R;for(const k of['letters','votes','reveals','likes','locks','members'])for(const d of(await db.collection('rooms/'+id+'/'+k).get()).docs)await db.doc('rooms/'+id+'/'+k+'/'+d.id).delete();leave();await db.doc('rooms/'+id).delete();hash('');LS.set('tonari-recent',recent().filter(x=>x.id!==id));toast('広場を片づけました。');setTimeout(()=>{if(net.id===id){net.store.off=1;LS.del('tonari-host-'+id);stopNet();remote=null}},3000)},
+  async invite(){const t=`『となりの人、実は。』で遊びませんか？\n広場「${room().name}」をひらきました。名札をつけて、あなたの「実は」をこっそり投函してください。\n${URL_}#room-${R}\n（合言葉：${R}）`;try{await navigator.clipboard.writeText(t);toast('招待メッセージをコピーしました。')}catch{toast('コピーできませんでした。合言葉「'+R+'」を伝えてください。')}},
+  async save(){if(await saveTag()){if(me())await at('members/'+uid).update({name:val('name'),dept:val('dept')});toast('名札をほぞんしました。')}},
+  bottle(v){pickB=v;readB=false},read(){readB=true},
+  demo(){startDemo()},exit(){leave();demo=false;({db,uid}=real);F={};listen();hash('')}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||busy)return;busy=true;try{await A[b.dataset.a](b.dataset.v)}catch(x){oops(x)}finally{busy=false;draw()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k){F[k]=e.target.value;count(e.target)}});
+let rang=0;
+function tick(){const t=$('#time'),u=room()?.until;if(!t)return;const s=u?Math.min(120,Math.max(0,Math.ceil((u-Date.now())/1000))):120;t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(u&&!s&&rang!==u){rang=u;toast('2分たちました。話したりなければ、そのままどうぞ。')}}
+setInterval(tick,500);
+
+/* ---------- 体験デモ ---------- */
+function startDemo(){
+  leave();base.forEach(u=>u());base=[];demo=true;const m=new Mem;db=m;uid='me';const n=val('name')||'はる';F={name:n};
+  const B=[['あおい','エンジニアリング部',5],['こむぎ','人事部',4],['もも','営業部',0],['りく','事業企画部',3],['ふう','カスタマーサクセス部',2]],own={};
+  const T=[['実は、毎朝ベランダのミニトマトに話しかけています。','実は、パン屋さんめぐりの地図を自作しています。','実は、週末は社交ダンスを習っています。','実は、家に将棋盤が4つあります。','実は、雨の日だけ長靴でさんぽに行きます。'],['実は、小学生のころ、けん玉の大会で優勝しました。','実は、学生時代に着ぐるみのアルバイトをしていました。','実は、離島で1年くらしたことがあります。','実は、バンドでドラムをたたいていました。','実は、むかし漫画家をめざしていました。'],['実は、むずかしい仕事の前に机をぴかぴかにします。','実は、最初の面接で会社の名前をかみました。','実は、商談の前は必ずカレーを食べます。','実は、企画書はまず紙のノートに書いています。','実は、お礼のメールをぜんぶ保存しています。'],['実は、うちの部署にはひみつのおやつ棚があります。','実は、部署のみんなで同じ植物を育てています。','実は、月末はみんなで同じ色の服を着ます。','実は、会議室にあだ名をつけて呼んでいます。','実は、お客さまの名言を集めたノートがあります。']];
+  m.doc('rooms/demo').set({name:'おためし広場',host:'me',status:'lobby',rounds:[],q:0,at:Date.now()});
+  m.doc('rooms/demo/members/me').set({name:n,dept:'あなたの部署',animal:1,n:0,at:0});
+  B.forEach(([name,dept,animal],i)=>{m.doc('rooms/demo/members/b'+i).set({name,dept,animal,n:4,at:i+1});T.forEach((t,topic)=>{const id=rid()+i;own[id]='b'+i;m.doc('rooms/demo/letters/'+id).set({topic,text:t[i]})})});
+  const done=new Set;m.doc('rooms/demo').onSnapshot(s=>{const r=s.data();if(!r)return;const k=r.status+r.rounds.length,n=r.rounds.length;if(done.has(k))return;done.add(k);const x=r.rounds[n-1];
+    if(r.status==='guess')B.forEach((_,i)=>setTimeout(()=>{const ids=['me',...B.map((_,j)=>'b'+j)].filter(z=>z!=='b'+i);const o=own[x.id]||'me';m.doc(`rooms/demo/votes/${n}_b${i}`).set({r:n,uid:'b'+i,pick:o!=='b'+i&&Math.random()<.4?o:ids[Math.floor(Math.random()*5)]})},900+i*700));
+    if(r.status==='reveal'&&own[x.id])setTimeout(()=>m.doc('rooms/demo/reveals/'+x.id).set({uid:own[x.id]}),900);
+    if(r.status==='talk')B.forEach((_,i)=>setTimeout(()=>{const p='rooms/demo/likes/b'+i,k=[...(m.snap(p).data()?.k||[0,0,0,0,0])];k[(i+n)%5]++;m.doc(p).set({k})},1500+i*1300))});
+  listen();enter('demo')}
+
+/* ---------- はじまり ---------- */
+function route(){if(demo)return;const h=location.hash.slice(1);if(h==='memories'||h==='me')tab=h;else if(/^room-[a-z0-9]+$/.test(h)){tab='plaza';if(R!==h.slice(5))enter(h.slice(5))}draw()}
+addEventListener('hashchange',route);
+function boot(){
+  let id=LS.get('tonari-uid');if(!id||!/^[a-z0-9]+$/.test(id)){id=rid()+rid();LS.set('tonari-uid',id)}
+  real={db:ROUTER,uid:id};db=ROUTER;uid=id;listen();route();draw()}
+boot();
+}
+</script>
+</body>
+</html>
