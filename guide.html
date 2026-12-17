@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>遊び方｜となりの人、実は。</title>
+<meta name="description" content="はじめての人向けの、『となりの人、実は。』の遊び方。準備、当日の流れ、進行役のやること、よくある質問。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#5f3d26;--soft:#80634a;--card:#fffaea;--sand:#f4e9d3;--line:#dcc7a0;--green:#5c9440;--deep:#3f702b;--leaf:#e3efcd;--coral:#c9604f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3dfb4;color:var(--ink);font:500 16px/1.75 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase}
+h1,h2,h3,p{margin:0}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.band{display:flex;justify-content:center;gap:2px}.band svg{width:min(52px,14vw);height:auto}
+.step svg{width:44px;height:44px;vertical-align:middle}
+@media(max-width:600px){.time span{display:inline}.time{flex-direction:column}.time div{flex:auto!important;display:flex;justify-content:space-between;padding:8px 14px;text-align:left}.time span{font-weight:900}}
+.time span{display:block}
+header{text-align:center;padding:30px 16px 46px}
+.sign{position:relative;display:inline-block;padding:12px 34px 22px;border-radius:34px;border:6px solid #cf9253;background:repeating-linear-gradient(176deg,#fbdfb4 0 15px,#f6d3a1 15px 17px);box-shadow:0 5px 0 #a96c35,0 12px 18px #5f3d2640}
+.sign h1{font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.3}
+.ribbon{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;background:var(--coral);color:#fff;font-weight:700;font-size:15px;padding:3px 30px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+main{max-width:860px;margin:auto;padding:0 14px 60px;display:grid;gap:18px}
+section{background:var(--card);border-radius:30px;padding:8px;box-shadow:0 5px 0 #e2cb9b,0 14px 30px #5f3d2630}
+section>div{border:1.5px dashed var(--line);border-radius:23px;padding:24px clamp(16px,4vw,36px) 28px;display:grid;gap:16px}
+h2{font-size:clamp(22px,5vw,30px);font-weight:900;line-height:1.4;text-wrap:balance}
+h3{font-size:18px;font-weight:900}
+.lead{font-size:18px}
+.note{font-size:14px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 28px;border-radius:30px;background:linear-gradient(#71a952,#4f8636);color:#fff;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 5px 0 var(--deep);justify-self:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts div{background:var(--sand);border-radius:18px;padding:12px 16px}
+.facts b{display:block;font-size:22px;font-weight:900}
+.flow{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:start}
+.step::before{counter-increment:s;content:counter(s);grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--leaf);border:2px solid var(--green);display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--deep)}
+.step h3 span{font-size:13px;font-weight:700;color:#fff;background:var(--coral);border-radius:12px;padding:1px 10px;margin-left:8px;vertical-align:2px}
+.time{display:flex;border-radius:14px;overflow:hidden;font-size:13px;font-weight:700;text-align:center;line-height:1.3}
+.time div{padding:10px 4px;color:#fff;gap:8px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.roles div{background:var(--sand);border-radius:20px;padding:16px 18px}
+ul{margin:6px 0 0;padding-left:1.2em}li+li{margin-top:4px}
+.letter{background:linear-gradient(#fffdf6,#fbecc9);border:2px solid #e3c68f;border-radius:8px 8px 20px 20px;padding:14px 18px;font-weight:700}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+details{background:var(--sand);border-radius:18px;padding:12px 18px}
+summary{font-weight:900;cursor:pointer;min-height:32px}
+summary:focus-visible,a:focus-visible{outline:3px solid #2f7fb5;outline-offset:2px}
+footer{text-align:center;padding:10px 16px 40px;font-weight:700}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="lit" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2d12" stop-opacity=".17"/></radialGradient></defs></svg>
+<svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<header><div class="sign"><h1>となりの人、実は。</h1><span class="ribbon">はじめての人へ</span></div></header>
+<main>
+
+<section><div>
+<div class="band" id="band"></div>
+<h2>会話しながら、「実は」の持ち主をあてる交流ゲーム</h2>
+<p class="lead">みんなが名前を伏せて投函した「実は…」のエピソードを1つずつひらき、だれの話かを推理します。正解発表のあとは、本人に話を聞いて盛りあがる。勝ち負けより、「そうだったんだ！」を見つけるためのゲームです。</p>
+<div class="facts"><div><b>2〜6人</b>おすすめは4〜6人</div><div><b>30〜45分</b>3〜5通ひらく場合</div><div><b>登録なし</b>URLを開くだけ</div><div><b>Zoom／Meet</b>声で話しながら遊ぶ</div></div>
+<a class="go" href="./">ゲームをひらく →</a>
+</div></section>
+
+<section><div>
+<h2>当日の流れ</h2>
+<div class="time" aria-label="45分の目安">
+<div style="flex:5;background:#8fb573">集合・名札<span>5分</span></div><div style="flex:7;background:#e9a04a">おてがみを書く<span>5〜10分</span></div><div style="flex:25;background:#5c9440">ひらく→推理→答えあわせ→話す<span>1通 5〜8分 × 3〜5通</span></div><div style="flex:5;background:#c9604f">おひらき<span>3分</span></div>
+</div>
+<div class="flow">
+<div class="step"><h3>広場をひらく<span>進行役</span></h3><p>ゲームを開いて名札（なまえ・部署）をつけ、「広場をひらく」。「招待メッセージをコピー」して、チャットに貼ります。</p></div>
+<div class="step"><h3>広場に入る<span>みんな</span></h3><p>招待リンクを開き、名札をつけて「なかまに入る」。動物のキャラクターがひとりずつ決まります。</p></div>
+<div class="step"><h3>おてがみを書く<span>みんな</span></h3><p>4つのお題からえらび、自分の「実は」を180文字以内でこっそり投函。お題ごとに1通ずつ書けます。名前は書かないでください。</p></div>
+<div class="step"><h3>おてがみをひらく<span>進行役</span></h3><p>お題をえらぶ（「おまかせ」も可）と、集まったおてがみから1通がランダムに表示されます。</p></div>
+<div class="step"><h3>推理して投票<span>みんな</span></h3><p>「これ、〇〇さんっぽくない？」と話しながら、自分の画面で持ち主だと思う人をえらびます。自分のおてがみなら、しらんぷりして誰かをえらんでください。</p></div>
+<div class="step"><h3>答えあわせ<span>進行役</span></h3><p>持ち主が自動で名乗り出て、紙吹雪とともに正解を発表。当たった人は2ポイント。だれが誰に投票したかも出ます。</p></div>
+<div class="step"><h3>話をひろげる<span>みんな</span></h3><p>質問カードを見ながら、持ち主に話を聞きます。2分タイマーは目安です。リアクションボタンを押すと、みんなの木が育ちます。</p></div>
+<div class="step"><h3>つぎへ、またはおひらき<span>進行役</span></h3><p>「つぎのおてがみへ」で4にもどります。「今日はここまで」で終わると、その日の記録がボトルレターとして「おもいで」の棚に残ります。</p></div>
+</div>
+</div></section>
+
+<section><div>
+<h2>おてがみのお題と例</h2>
+<div class="ex">
+<div><h3>日常・趣味</h3><p class="letter">実は、休みの日は朝5時から釣りに行っています。</p></div>
+<div><h3>過去</h3><p class="letter">実は、学生時代にテレビに出たことがあります。</p></div>
+<div><h3>仕事</h3><p class="letter">実は、会議の前にいつも同じ曲を聴いています。</p></div>
+<div><h3>部署のひみつ</h3><p class="letter">実は、うちの部署には金曜だけのおやつ当番があります。</p></div>
+</div>
+<p>「へぇ」と思える、ちょっと意外なことがちょうどいい大きさです。話したくないことは書かなくて大丈夫。質問にも、答えたくなければパスできます。</p>
+</div></section>
+
+<section><div>
+<h2>役わり</h2>
+<div class="roles">
+<div><h3>進行役（1人）</h3><ul><li>広場をひらいて招待リンクを送る</li><li>おてがみをひらく・答えあわせ・つぎへ進める</li><li><b>おひらきまでページを閉じない</b>（進行役の画面が広場の土台です）</li><li>最後に「片づける」で広場のデータを消す</li></ul></div>
+<div><h3>参加者（みんな）</h3><ul><li>リンクを開いて名札をつける</li><li>おてがみを1通以上投函する</li><li>話しながら、自分の画面で投票する</li><li>リアクションで盛りあげる</li></ul></div>
+</div>
+<p class="note">進行役も参加者としておてがみを書き、投票できます。持ち主は答えあわせまで進行役の画面にも出ません。</p>
+</div></section>
+
+<section><div>
+<h2>よくある質問</h2>
+<details><summary>だれが書いたか、ばれませんか？</summary><p>おてがみは名前をつけずに届き、だれが書いたかは本人のブラウザにだけ残ります。答えあわせのとき、本人の画面から自動で名乗り出ます。ただし、投函したタイミングなどから推測できることはあり、完全な匿名を約束するものではありません。画面共有中に書くと、うつりこむので注意してください。</p></details>
+<details><summary>アカウントやインストールは必要？</summary><p>いりません。URLをブラウザ（Chrome・Edge・Safari）で開くだけです。スマホでも遊べます。</p></details>
+<details><summary>つながらない・「つながりにくいようです」と出る</summary><p>会社のネットワークやVPNが、ブラウザ同士の直接通信を止めていることがあります。VPNを切る、またはスマホのテザリングなど別のネットワークで試してください。進行役がページを閉じていないかも確認してください。</p></details>
+<details><summary>進行役がページを閉じてしまった</summary><p>同じパソコン・同じブラウザで招待リンクを開きなおすと、続きから再開できます。参加者は自動でつながりなおします。</p></details>
+<details><summary>持ち主がいないまま答えあわせになった</summary><p>持ち主がページを閉じていると、7秒ほどで進行役の画面に人をえらぶボタンが出ます。本人に名乗ってもらい、その人をえらんでください。</p></details>
+<details><summary>記録はどこに残る？</summary><p>名札とボトルレターは、そのブラウザの中にだけ保存されます。同じパソコンの同じブラウザで開けば、遊ぶたびにたまっていきます。シークレットモードやブラウザのデータ削除では消えます。</p></details>
+<details><summary>まずはひとりで試したい</summary><p>トップの「ひとりで体験デモをあそぶ」で、5人の住人と一緒に流れを試せます。デモの内容は保存されません。</p></details>
+</div></section>
+
+</main>
+<footer><a href="./">ゲームをひらく</a></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const AN=['うさぎ','くま','ことり','きつね','いぬ','ねこ'],AC=['#f3a9b4','#b9825a','#6bb7bd','#eba057','#ecd2a4','#a3aebb'];
+function face(n){
+  n=AN[n]?+n:0;const c=AC[n],d=(x)=>`<g fill="${c}">${x}</g>`;
+  const ears=[
+    d('<ellipse cx="36" cy="24" rx="9.500" ry="22" transform="rotate(-8 36 24)"/><ellipse cx="64" cy="24" rx="9.500" ry="22" transform="rotate(8 64 24)"/>')+'<g fill="#fde0e2"><ellipse cx="36" cy="26" rx="4.500" ry="15" transform="rotate(-8 36 26)"/><ellipse cx="64" cy="26" rx="4.500" ry="15" transform="rotate(8 64 26)"/></g>',
+    d('<circle cx="24" cy="33" r="13"/><circle cx="76" cy="33" r="13"/>')+'<circle cx="24" cy="33" r="7" fill="#e8bd92"/><circle cx="76" cy="33" r="7" fill="#e8bd92"/>',
+    '<path d="M50 30C43 18 49 8 60 8c1 10-3 17-10 22z" fill="#3e8f96"/>',
+    d('<path d="M18 48 20 13q2-4 6-1l22 18zM82 48 80 13q-2-4-6-1L52 30z"/>')+'<path d="M24 36l1-15 11 10zM76 36l-1-15-11 10z" fill="#8a4b25"/>',
+    '',
+    d('<path d="M18 50 19 16q2-4 6-1l23 15zM82 50 81 16q-2-4-6-1L52 30z"/>')+'<path d="M24 36l1-12 11 8zM76 36l-1-12-11 8z" fill="#f2bfc2"/>'][n];
+  const over=['','','','<path d="M16 60q16-4 34 12 18-16 34-12-2 29-34 29T16 60z" fill="#fff5e4"/>','<path d="M24 32C8 32 7 60 13 72c9 5 15-8 17-22zM76 32c16 0 17 28 11 40-9 5-15-8-17-22z" fill="#a8683f"/>','<path d="M47 30h6v12h-6zM37 32h4l1 8h-4zM59 32h4l-1 8h-4z" fill="#7d8998"/>'][n];
+  const muz=n==2?'<ellipse cx="50" cy="69" rx="24" ry="18" fill="#f3fbf8"/><path d="M42 63h16l-8 10z" fill="#f0a63c"/>':`${n==3?'':'<ellipse cx="50" cy="69" rx="15" ry="11.500" fill="#fff5e4"/>'}<ellipse cx="50" cy="64" rx="4.500" ry="3.300" fill="#5a3420"/><path d="M50 67v3m-6 0q3 5 6 0 3 5 6 0" fill="none" stroke="#5a3420" stroke-width="2" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${ears}<ellipse cx="50" cy="60" rx="35" ry="31" fill="${c}"/>${over}${muz}<ellipse cx="50" cy="60" rx="35" ry="31" fill="url(#lit)"/><g fill="#43281a"><circle cx="35" cy="57" r="4"/><circle cx="65" cy="57" r="4"/></g><g fill="#fff"><circle cx="36.500" cy="55.500" r="1.400"/><circle cx="66.500" cy="55.500" r="1.400"/></g><g fill="#ee8378" opacity=".5"><ellipse cx="27" cy="67" rx="5" ry="3.500"/><ellipse cx="73" cy="67" rx="5" ry="3.500"/></g></svg>`}
+{
+  const T=(x,y,s,a='#7db45a',b='#9bcb74')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0q4-30 0-60H8q-4 30 0 60z" fill="#a0693a"/><g fill="${a}"><circle cx="-28" cy="-70" r="30"/><circle cx="28" cy="-70" r="30"/><circle cy="-100" r="38"/></g><g fill="${b}"><circle cx="-34" cy="-80" r="17"/><circle cx="-10" cy="-112" r="22"/><circle cx="24" cy="-80" r="15"/></g></g>`;
+  const H=(x,y,s,r,r2)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50-70h100V0H-50z" fill="#ffedcb"/><path d="M16-70h34V0H16z" fill="#efd3a2"/><rect x="26" y="-138" width="16" height="40" fill="#d8a878"/><path d="M-66-64 0-132 66-64q2 8-8 8H-58q-10 0-8-8z" fill="${r}"/><path d="M0-132 66-64q2 8-8 8H20z" fill="${r2}"/><path d="M-14 0v-28a14 14 0 0 1 28 0V0z" fill="#9c6233"/><circle cx="-30" cy="-36" r="9" fill="#9bd3ea" stroke="#fff" stroke-width="4"/><circle cx="33" cy="-36" r="9" fill="#9bd3ea" stroke="#fff" stroke-width="4"/></g>`;
+  const C=(x,y,s)=>`<g fill="#fff" opacity=".93" transform="translate(${x} ${y}) scale(${s})"><circle r="26"/><circle cx="32" cy="-8" r="32"/><circle cx="68" r="24"/><rect x="-24" y="2" width="114" height="24" rx="12"/></g>`;
+  let fl='',fg='';['#e98a7b','#ffd877','#8cc7e2','#a9cf8d','#f5bcb8'].concat(['#e98a7b','#ffd877','#8cc7e2','#a9cf8d']).forEach((c,i)=>{const x=20+i*38,y=Math.sin((i+.5)/9*Math.PI)*34;fg+=`<path d="M${x-13} ${y}h26l-13 28z" fill="${c}"/>`});
+  for(let i=0;i<70;i++){const x=(i*211)%1440,y=330+(i*97)%540;if(x>610&&x<850)continue;fl+=`<circle cx="${x}" cy="${y}" r="5" fill="${['#fff','#ffd877','#f5a59b'][i%3]}"/>`}
+  const L=(x,m)=>{let o='';for(let i=0;i<15;i++){const a=i*24,r=24+(i%4)*27;o+=`<path transform="translate(${x+m*((i*37)%150)} ${(i*23)%72-12}) rotate(${a})" d="M0 0Q22-22 48 0 22 22 0 0z" fill="${i%2?'#5d9c3d':'#82bd55'}"/>`}return o};
+  $('#scene').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57b4ea"/><stop offset="1" stop-color="#cdeefa"/></linearGradient><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#a5cf78"/><stop offset="1" stop-color="#7fb557"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1440v340H0z"/>${C(250,74,1)+C(640,40,.6)+C(830,62,.75)+C(1120,90,1)}<path d="M0 200q200-70 420 0t480-20 540 20v160H0z" fill="#b5dcae"/><path d="M0 236q340-64 720-10t720-12v190H0z" fill="#93c772"/>${T(420,262,.8)+H(300,262,.95,'#e58a68','#cc6f50')+T(190,270,1)+H(545,246,.62,'#e58a68','#cc6f50')+T(605,250,.42)+T(842,246,.46)+H(900,248,.62,'#7db5cf','#5c97b5')+T(1010,262,.8)+H(1140,264,.95,'#e9b455','#cf9638')+T(1270,272,1.1)}<path d="M0 292q360-46 720-18t720 4v622H0z" fill="url(#gr)"/><path d="M696 266h48q30 180 190 634H506q160-454 190-634z" fill="#f6dfae"/>${fl}<path d="M940 74q170 66 350 0M150 74q170 66 350 0" fill="none" stroke="#a9713f" stroke-width="3"/><g transform="translate(946 78)">${fg}</g><g transform="translate(152 78)">${fg}</g>${L(0,1)+L(1440,-1)}`;
+}
+
+$('#band').innerHTML=[0,1,2,3,4,5].map(face).join('');
+}
+</script>
+</body>
+</html>

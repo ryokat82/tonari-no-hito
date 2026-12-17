@@ -287,7 +287,7 @@ const tagForm=()=>`<div class="pair"><label for="name">なまえ<input id="name"
 function home(){
   const rc=recent();
   return{k:'home',main:[
-    ['hero',`${ENV}<h2>その「実は」、<br>だれのおてがみ？</h2><p class="lead">ひみつをひとつ、持ち寄って。会話しながら持ち主をあてる、2〜6人のちいさな交流ゲーム。</p>`],
+    ['hero',`${ENV}<h2>その「実は」、<br>だれのおてがみ？</h2><p class="lead">ひみつをひとつ、持ち寄って。会話しながら持ち主をあてる、2〜6人のちいさな交流ゲーム。</p><a class="link" href="guide.html">はじめての人へ：遊び方を見る</a>`],
     ['msg',window.Peer?'':'<p class="box" role="status">通信の部品を読みこめませんでした。ネットにつながっているか確かめて、ページを開きなおしてください。体験デモはこのまま遊べます。</p>'],
     ['tag',`<h3>まずは、名札をつけよう</h3>${tagForm()}`],
     ['new',`<h3>新しい広場をひらく</h3><label for="rname">あつまりの名前<input id="rname" data-f="rname" maxlength="20" autocomplete="off" placeholder="チーム会"></label>${go('create','広場をひらく')}<p class="note">ひらいた人が進行役です。進行役のこの画面が広場の土台になるので、おひらきまでページを閉じないでください。</p>`],
