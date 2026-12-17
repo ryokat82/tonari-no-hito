@@ -237,8 +237,7 @@ const toMap=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
 function listen(){
   base.forEach(u=>u());base=[];P={};Pok=false;rooms=null;
   const dead=e=>{link='lost';draw()};
-  base.push(db.collection('data/users/'+uid).onSnapshot(s=>{P=toMap(s);if(!s.metadata.fromCache)Pok=true;for(const k of['name','dept'])F[k]??=P.profile?.[k];react();draw()},dead),
-    {});
+  base.push(db.collection('data/users/'+uid).onSnapshot(s=>{P=toMap(s);if(!s.metadata.fromCache)Pok=true;for(const k of['name','dept'])F[k]??=P.profile?.[k];react();draw()},dead));
 }
 function leave(){subs.forEach(u=>u());subs=[];R=D=null;edit=false;drawT=-1;late=false}
 function enter(id){
@@ -415,11 +414,11 @@ setInterval(tick,500);
 
 /* ---------- 体験デモ ---------- */
 function startDemo(){
-  leave();base.forEach(u=>u());base=[];demo=true;const m=new Mem;db=m;uid='me';const n=val('name')||'はる';F={name:n};
+  leave();base.forEach(u=>u());base=[];demo=true;const m=new Mem;db=m;uid='me';const n=val('name')||'はる',dp=val('dept')||'あなたの部署';F={name:n,dept:val('dept')};
   const B=[['あおい','エンジニアリング部',5],['こむぎ','人事部',4],['もも','営業部',0],['りく','事業企画部',3],['ふう','カスタマーサクセス部',2]],own={};
   const T=[['実は、毎朝ベランダのミニトマトに話しかけています。','実は、パン屋さんめぐりの地図を自作しています。','実は、週末は社交ダンスを習っています。','実は、家に将棋盤が4つあります。','実は、雨の日だけ長靴でさんぽに行きます。'],['実は、小学生のころ、けん玉の大会で優勝しました。','実は、学生時代に着ぐるみのアルバイトをしていました。','実は、離島で1年くらしたことがあります。','実は、バンドでドラムをたたいていました。','実は、むかし漫画家をめざしていました。'],['実は、むずかしい仕事の前に机をぴかぴかにします。','実は、最初の面接で会社の名前をかみました。','実は、商談の前は必ずカレーを食べます。','実は、企画書はまず紙のノートに書いています。','実は、お礼のメールをぜんぶ保存しています。'],['実は、うちの部署にはひみつのおやつ棚があります。','実は、部署のみんなで同じ植物を育てています。','実は、月末はみんなで同じ色の服を着ます。','実は、会議室にあだ名をつけて呼んでいます。','実は、お客さまの名言を集めたノートがあります。']];
   m.doc('rooms/demo').set({name:'おためし広場',host:'me',status:'lobby',rounds:[],q:0,at:Date.now()});
-  m.doc('rooms/demo/members/me').set({name:n,dept:'あなたの部署',animal:1,n:0,at:0});
+  m.doc('rooms/demo/members/me').set({name:n,dept:dp,animal:1,n:0,at:0});
   B.forEach(([name,dept,animal],i)=>{m.doc('rooms/demo/members/b'+i).set({name,dept,animal,n:4,at:i+1});T.forEach((t,topic)=>{const id=rid()+i;own[id]='b'+i;m.doc('rooms/demo/letters/'+id).set({topic,text:t[i]})})});
   const done=new Set;m.doc('rooms/demo').onSnapshot(s=>{const r=s.data();if(!r)return;const k=r.status+r.rounds.length,n=r.rounds.length;if(done.has(k))return;done.add(k);const x=r.rounds[n-1];
     if(r.status==='guess')B.forEach((_,i)=>setTimeout(()=>{const ids=['me',...B.map((_,j)=>'b'+j)].filter(z=>z!=='b'+i);const o=own[x.id]||'me';m.doc(`rooms/demo/votes/${n}_b${i}`).set({r:n,uid:'b'+i,pick:o!=='b'+i&&Math.random()<.4?o:ids[Math.floor(Math.random()*5)]})},900+i*700));

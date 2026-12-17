@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>遊び方｜となりの人、実は。</title>
+<meta property="og:image" content="https://ryokat82.github.io/tonari-no-hito/img/guess.jpg">
 <meta name="description" content="はじめての人向けの、『となりの人、実は。』の遊び方。準備、当日の流れ、進行役のやること、よくある質問。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
@@ -14,6 +15,13 @@ h1,h2,h3,p{margin:0}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .band{display:flex;justify-content:center;gap:2px}.band svg{width:min(52px,14vw);height:auto}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));row-gap:12px}.bot{padding:8px 3px 6px;border-bottom:8px solid #ddb684;text-align:center;font-size:13px;font-weight:700;line-height:1.4}.bot svg{width:70px;display:block;margin:auto}
+.hero{display:block;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #e2cb9b,0 10px 24px #5f3d2633}
+.hero img,.shots img{display:block;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.shots figure{margin:0;display:grid;gap:8px}
+.shots a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #e2cb9b,0 8px 18px #5f3d2626}
+.shots figcaption b{display:block;font-weight:900}
+.shots figcaption{font-size:15px;line-height:1.6}
 .step svg{width:44px;height:44px;vertical-align:middle}
 @media(max-width:600px){.time span{display:inline}.time{flex-direction:column}.time div{flex:auto!important;display:flex;justify-content:space-between;padding:8px 14px;text-align:left}.time span{font-weight:900}}
 .time span{display:block}
@@ -61,7 +69,21 @@ footer a{color:var(--ink)}
 <h2>会話しながら、「実は」の持ち主を当てる交流ゲーム</h2>
 <p class="lead">みんなが名前を伏せて投函した「実は…」のエピソードを1つずつ開き、誰の話かを推理します。正解発表のあとは、本人に話を聞いて盛り上がる。勝ち負けより、「そうだったんだ！」を見つけるためのゲームです。</p>
 <div class="facts"><div><b>2〜6人</b>おすすめは4〜6人</div><div><b>30〜45分</b>3〜5通開く場合</div><div><b>登録なし</b>URLを開くだけ</div><div><b>Zoom／Meet</b>声で話しながら遊ぶ</div></div>
+<a class="hero" href="img/guess.jpg"><img src="img/guess.jpg" width="1600" height="1000" alt="おてがみの持ち主を推理する画面。おてがみの本文の下に6人の動物キャラクターが並び、右側に参加者の一覧がある"></a>
 <a class="go" href="./">ゲームを開く →</a>
+</div></section>
+
+<section><div>
+<h2>画面で見る、1回の流れ</h2>
+<div class="shots">
+<figure><a href="img/home.jpg"><img src="img/home.jpg" width="1600" height="1000" loading="lazy" alt="トップ画面。木の看板と封筒の絵、名札の入力欄"></a><figcaption><b>名札を付けて、広場を開く</b>進行役がイベント名を付けて広場を開き、招待リンクを送ります。</figcaption></figure>
+<figure><a href="img/lobby.jpg"><img src="img/lobby.jpg" width="1600" height="1000" loading="lazy" alt="お題を選んでエピソードを書く画面"></a><figcaption><b>お題を選んで、こっそり投函</b>4つのお題から選んで、自分の「実は」を書きます。右側には集まった人と投函数が出ます。</figcaption></figure>
+<figure><a href="img/reveal.jpg"><img src="img/reveal.jpg" width="1600" height="1000" loading="lazy" alt="正解発表の画面。持ち主のキャラクターと名前が大きく表示される"></a><figcaption><b>答え合わせ</b>持ち主が自動で名乗り出ます。当たった人には2ポイント。</figcaption></figure>
+<figure><a href="img/talk.jpg"><img src="img/talk.jpg" width="1600" height="1000" loading="lazy" alt="質問カード、2分タイマー、リアクションボタンが並ぶ画面"></a><figcaption><b>話を広げる</b>質問カードと2分タイマーで本人に話を聞きます。リアクションでみんなの木が育ちます。</figcaption></figure>
+<figure><a href="img/end.jpg"><img src="img/end.jpg" width="1600" height="1000" loading="lazy" alt="おひらきの画面。育った木と、その日の「実は」の一覧"></a><figcaption><b>おひらき</b>その日見つけた「実は」と、育った木を振り返ります。</figcaption></figure>
+<figure><a href="img/shelf.jpg"><img src="img/shelf.jpg" width="1600" height="1000" loading="lazy" alt="おもいでの棚にイベントごとのボトルレターが並ぶ画面"></a><figcaption><b>おもいでの棚</b>イベントごとのボトルレターがたまっていきます。</figcaption></figure>
+</div>
+<p class="note">画面は体験デモと見本のデータです。</p>
 </div></section>
 
 <section><div>
