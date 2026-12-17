@@ -290,7 +290,7 @@ function home(){
     ['hero',`${ENV}<h2>その「実は」、<br>だれのおてがみ？</h2><p class="lead">ひみつをひとつ、持ち寄って。会話しながら持ち主をあてる、2〜6人のちいさな交流ゲーム。</p><a class="link" href="guide.html">はじめての人へ：遊び方を見る</a>`],
     ['msg',window.Peer?'':'<p class="box" role="status">通信の部品を読みこめませんでした。ネットにつながっているか確かめて、ページを開きなおしてください。体験デモはこのまま遊べます。</p>'],
     ['tag',`<h3>まずは、名札をつけよう</h3>${tagForm()}`],
-    ['new',`<h3>新しい広場をひらく</h3><label for="rname">あつまりの名前<input id="rname" data-f="rname" maxlength="20" autocomplete="off" placeholder="チーム会"></label>${go('create','広場をひらく')}<p class="note">ひらいた人が進行役です。進行役のこの画面が広場の土台になるので、おひらきまでページを閉じないでください。</p>`],
+    ['new',`<h3>新しい広場をひらく</h3><label for="rname">あつまりの名前（イベント名など）<input id="rname" data-f="rname" maxlength="20" autocomplete="off" placeholder="新人歓迎会"></label><span class="note">この名前が、みんなの「おもいで」に残るボトルの名前になります。</span>${go('create','広場をひらく')}<p class="note">ひらいた人が進行役です。進行役のこの画面が広場の土台になるので、おひらきまでページを閉じないでください。</p>`],
     ['code',`<h3>招待された広場に入る</h3><p class="note">招待リンクを開くと、そのまま入れます。合言葉で入るときはこちら。</p><div class="row"><input id="code" data-f="code" maxlength="20" autocomplete="off" placeholder="合言葉（英数字）" style="flex:1 1 160px"><button class="sub" id="go-code" data-a="code">入る</button></div>${rc.length?`<div class="rooms">${rc.map(x=>`<button class="room" data-a="enter" data-v="${esc(x.id)}"><span><b>${esc(x.name)}</b><small class="note">${day(x.at)}に参加・合言葉 ${esc(x.id)}</small></span>→</button>`).join('')}</div>`:''}`],
     ['demo','<button class="sub" id="demo" data-a="demo">ひとりで体験デモをあそぶ</button>']]}}
 const day=t=>{const d=new Date(+t||0);return d.getMonth()+1+'.'+String(d.getDate()).padStart(2,'0')};

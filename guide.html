@@ -13,6 +13,7 @@ body{margin:0;background:#f3dfb4;color:var(--ink);font:500 16px/1.75 "M PLUS Rou
 h1,h2,h3,p{margin:0}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .band{display:flex;justify-content:center;gap:2px}.band svg{width:min(52px,14vw);height:auto}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));row-gap:12px}.bot{padding:8px 3px 6px;border-bottom:8px solid #ddb684;text-align:center;font-size:13px;font-weight:700;line-height:1.4}.bot svg{width:70px;display:block;margin:auto}
 .step svg{width:44px;height:44px;vertical-align:middle}
 @media(max-width:600px){.time span{display:inline}.time{flex-direction:column}.time div{flex:auto!important;display:flex;justify-content:space-between;padding:8px 14px;text-align:left}.time span{font-weight:900}}
 .time span{display:block}
@@ -81,6 +82,18 @@ footer a{color:var(--ink)}
 </div></section>
 
 <section><div>
+<h2>遊ぶたびに、ボトルがたまる</h2>
+<p>「今日はここまで」でおひらきにすると、その日の「実は」が1本のボトルレターになって、「おもいで」の棚にならびます。いつ、どのあつまりで、だれとどんな「実は」を見つけたのかが、バッジのようにたまっていきます。</p>
+<div class="shelf" id="shelf"></div>
+<p class="note">ボトルの例です。</p>
+<div class="roles">
+<div><h3>イベント名で広場をひらく</h3><p>広場の名前がボトルの名前になります。「新人歓迎会」「12月 全社交流会」など、イベント名をつけておくと、あとで見返しやすくなります。</p></div>
+<div><h3>いつものブラウザで開く</h3><p>ボトルは、そのパソコンのそのブラウザにだけ保存されます。毎回同じブラウザで開けば、イベントに出るたびに増えていきます。シークレットモードでは残りません。</p></div>
+</div>
+<p>マイページでは、あつめたボトルの数、ポイント、これまでに出会った人数も見られます。</p>
+</div></section>
+
+<section><div>
 <h2>おてがみのお題と例</h2>
 <div class="ex">
 <div><h3>日常・趣味</h3><p class="letter">実は、休みの日は朝5時から釣りに行っています。</p></div>
@@ -116,6 +129,11 @@ footer a{color:var(--ink)}
 <script>
 {
 const $=s=>document.querySelector(s);
+const BC=[['#a9cf8d','#5c9440'],['#a5d3ea','#4781b8'],['#f5bcb8','#cf6a62'],['#f6dc94','#c99425'],['#cfbde8','#8266b5'],['#a5dbce','#3d917f']];
+function bottle(i,empty){
+  const [a,b]=BC[i%6],o='M38 20v12C22 38 12 50 12 66c0 20 15 30 38 30s38-10 38-30c0-16-10-28-26-34V20z';
+  if(empty)return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${o}" fill="none" stroke="#a98a5d" stroke-width="2.500" stroke-dasharray="6 5"/><path d="M50 76V62m0 4c-9 0-12-5-12-10 8 0 12 4 12 10zm0-3c0-6 4-9 11-9 0 6-4 9-11 9z" fill="#7d9b5e" stroke="#7d9b5e"/></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M40 5h20l2 17H38z" fill="#c58f58"/><path d="M40 5h7l-1 17h-8z" fill="#e0b27c"/><path d="${o}" fill="${a}" fill-opacity=".75" stroke="${b}" stroke-width="2.500"/><g transform="rotate(-24 56 70)"><rect x="34" y="60" width="44" height="20" rx="5" fill="#fff2d3" stroke="#d6b480"/><path d="M56 60v20" stroke="${b}" stroke-width="4"/></g><g fill="#fff"><circle cx="28" cy="64" r="4"/><circle cx="35" cy="64" r="4"/><circle cx="31.500" cy="58" r="4"/><circle cx="31.500" cy="69" r="4"/></g><circle cx="31.500" cy="64" r="3" fill="#f2b53a"/><path d="M22 58c2-9 7-14 13-17" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/><path d="M36 30h28M50 30c-12-11-22-3-14 2zm0 0c12-11 22-3 14 2zm0 0-8 13m8-13 8 13" stroke="${b}" stroke-width="3.500" fill="${a}" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 const AN=['うさぎ','くま','ことり','きつね','いぬ','ねこ'],AC=['#f3a9b4','#b9825a','#6bb7bd','#eba057','#ecd2a4','#a3aebb'];
 function face(n){
   n=AN[n]?+n:0;const c=AC[n],d=(x)=>`<g fill="${c}">${x}</g>`;
@@ -139,6 +157,7 @@ function face(n){
   $('#scene').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57b4ea"/><stop offset="1" stop-color="#cdeefa"/></linearGradient><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#a5cf78"/><stop offset="1" stop-color="#7fb557"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1440v340H0z"/>${C(250,74,1)+C(640,40,.6)+C(830,62,.75)+C(1120,90,1)}<path d="M0 200q200-70 420 0t480-20 540 20v160H0z" fill="#b5dcae"/><path d="M0 236q340-64 720-10t720-12v190H0z" fill="#93c772"/>${T(420,262,.8)+H(300,262,.95,'#e58a68','#cc6f50')+T(190,270,1)+H(545,246,.62,'#e58a68','#cc6f50')+T(605,250,.42)+T(842,246,.46)+H(900,248,.62,'#7db5cf','#5c97b5')+T(1010,262,.8)+H(1140,264,.95,'#e9b455','#cf9638')+T(1270,272,1.1)}<path d="M0 292q360-46 720-18t720 4v622H0z" fill="url(#gr)"/><path d="M696 266h48q30 180 190 634H506q160-454 190-634z" fill="#f6dfae"/>${fl}<path d="M940 74q170 66 350 0M150 74q170 66 350 0" fill="none" stroke="#a9713f" stroke-width="3"/><g transform="translate(946 78)">${fg}</g><g transform="translate(152 78)">${fg}</g>${L(0,1)+L(1440,-1)}`;
 }
 
+$('#shelf').innerHTML=[['12.17','新人歓迎会'],['12.05','全社交流会'],['11.28','チーム会'],['11.12','部署ランチ']].map(([d,n],i)=>`<div class="bot">${bottle(i)}${d}<br>${n}</div>`).join('')+`<div class="bot">${bottle(0,1)}次のおもいで</div>`;
 $('#band').innerHTML=[0,1,2,3,4,5].map(face).join('');
 }
 </script>
